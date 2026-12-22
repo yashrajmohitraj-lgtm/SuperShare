@@ -12,7 +12,8 @@ function App(){
  const addHistory=item=>{const h=[item,...history].slice(0,12);setHistory(h);localStorage.setItem("ss-history",JSON.stringify(h));};
  const signal=m=>{if(ws.current?.readyState===1)ws.current.send(JSON.stringify(m));};
  const cleanup=()=>{try{dc.current?.close();pc.current?.close();ws.current?.close()}catch{}dc.current=null;pc.current=null;ws.current=null;setConnected(false);setBusy(false)};
- useEffect(()=>{localStorage.setItem("ss-theme",dark?"dark":"light");},[dark]);\n useEffect(()=>{queueRef.current=files},[files]);
+ useEffect(()=>{localStorage.setItem("ss-theme",dark?"dark":"light");},[dark]);
+ useEffect(()=>{queueRef.current=files},[files]);
  useEffect(()=>()=>cleanup(),[]);
  const openSignal=()=>new Promise((resolve,reject)=>{
   let settled=false;
