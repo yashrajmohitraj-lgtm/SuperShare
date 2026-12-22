@@ -1,47 +1,57 @@
 import React from "react";
-import { ShieldCheck, Zap, Smartphone, ArrowLeft, Lock, CircleHelp } from "lucide-react";
+import { ShieldCheck, Zap, Smartphone, ArrowLeft, Lock, CircleHelp, Radio, FileCheck2 } from "lucide-react";
 
 const content = {
   "/about": {
     eyebrow: "ABOUT SUPERSHARE",
-    title: "Sharing should feel simple.",
-    intro: "SuperShare helps you move files and messages directly between your devices, without creating an account or uploading your files to cloud storage.",
+    title: "A simpler way to share.",
+    intro: "SuperShare helps you move files and useful snippets between devices without accounts, complicated setup, or uploading files to a cloud drive.",
     blocks: [
-      ["Direct device-to-device sharing", "A room brings two browsers together so they can exchange files through a peer-to-peer connection."],
-      ["Made for everyday devices", "Use a modern browser on a phone, tablet, laptop, or desktop. No separate app installation is required."],
-      ["Your files stay yours", "The signaling service helps devices find each other. File transfer takes place over the peer connection."]
+      ["Why SuperShare exists", "Moving a photo from your phone to a laptop or sending a document to another device should be simple. SuperShare brings the devices together in a browser and lets them exchange data directly whenever the network allows."],
+      ["How sharing works", "Choose files on the sending device and create a room. Share the room code or QR code with the receiving device. Once the devices connect, the receiver can receive the files through a peer-to-peer WebRTC data channel."],
+      ["A connection, not a cloud drive", "The signaling service helps the browsers discover and connect to each other. It coordinates the session; it is not designed to store your files."],
+      ["Made for everyday devices", "Use a modern browser on a phone, tablet, laptop, or desktop. No separate app installation or account is required."],
+      ["A few things to know", "Keep both devices online and leave SuperShare open while a transfer is running. Mobile browsers may pause background activity, and very large transfers depend on browser and device limits."]
     ]
   },
   "/privacy": {
-    eyebrow: "PRIVACY",
-    title: "Your privacy matters.",
-    intro: "SuperShare is designed for direct sharing. This page explains the intended data flow in clear language.",
+    eyebrow: "PRIVACY POLICY",
+    title: "Your files are yours.",
+    intro: "This page explains what SuperShare handles when you create a room and share data. SuperShare is designed for direct device-to-device transfers, not cloud file storage.",
     blocks: [
-      ["Files", "Files are transferred directly between connected devices using WebRTC. SuperShare does not provide cloud file storage."],
-      ["Room connection", "A signaling service exchanges the connection information needed to connect devices. Room codes and connection metadata are used to establish a session."],
-      ["Local browser data", "Transfer history and theme preferences may be stored in your browser on this device. You can clear local browser data to remove them."],
-      ["A note about network connections", "Depending on network conditions, WebRTC may use network infrastructure such as STUN or TURN services. Avoid sharing sensitive files on devices or networks you do not trust."]
+      ["1. What we do not ask for", "You do not need to create an account or provide your name, phone number, or email address to use the sharing features."],
+      ["2. Files and shared text", "Files and text are sent through a peer-to-peer WebRTC data channel after the devices connect. The SuperShare signaling server is used to coordinate the connection and is not intended to receive or store the contents of your files."],
+      ["3. Signaling information", "To connect devices, the signaling service handles a temporary room code and WebRTC signaling messages such as offers, answers, and ICE candidates. These messages can contain network information, including IP-address-related connection details. The current signaling service keeps active room state in server memory and removes room state when participants disconnect; it does not implement a database for this information."],
+      ["4. Network services", "Your browser may contact public STUN services to discover a network path between devices. Those services can receive standard connection information, including your public IP address. Network conditions and browser behavior can affect how a connection is established."],
+      ["5. Information stored on your device", "SuperShare stores your selected theme and recent transfer history in your browser's localStorage. This information stays in that browser unless you clear the site's data. The current app keeps a short recent-transfer list on the device."],
+      ["6. Camera access", "If you choose to scan a room QR code, your browser may ask for camera permission. QR scanning is performed in the browser to read the room link. You can instead enter the room code manually."],
+      ["7. Hosting and third parties", "The website is hosted using third-party infrastructure. Hosting providers may process routine technical request data to deliver and protect the service. The site also loads its web fonts from Google Fonts, which may receive standard browser request information."],
+      ["8. Security and safe sharing", "WebRTC data channels use transport encryption provided by the browser. No online service can guarantee perfect security. Only connect with people you trust, check what you are receiving, and avoid sharing sensitive material on devices or networks you do not trust."],
+      ["9. Children", "SuperShare is a general-purpose sharing tool and is not designed specifically for children."],
+      ["10. Changes to this policy", "This policy may be updated when the service or its data practices change. The latest version will be published on this page."]
     ]
   },
   "/contact": {
     eyebrow: "CONTACT",
-    title: "Get in touch.",
-    intro: "Questions, feedback, and suggestions about SuperShare are welcome. Contact details will be published here soon.",
+    title: "We’re listening.",
+    intro: "This page is the place for SuperShare announcements about support and ways to get in touch. Contact information will be added here when it is ready.",
     blocks: [
-      ["Feedback", "You can share suggestions and report issues so SuperShare can keep getting better."],
-      ["Support information", "Official support contact information will be added here."]
+      ["Questions and feedback", "Suggestions, questions, and reports about problems help improve SuperShare."],
+      ["Support details", "Official contact information will be published on this page later."]
     ]
   },
   "/faq": {
     eyebrow: "FAQ",
     title: "Questions, answered.",
-    intro: "A few helpful answers before you share.",
+    intro: "Helpful details about rooms, transfers, privacy, and supported devices.",
     blocks: [
       ["Do I need to create an account?", "No. You can create a room and connect another device without signing up."],
-      ["Is there a file size limit?", "There is no fixed SuperShare upload quota because files are not uploaded to cloud storage. Practical limits depend on the browser, available device memory, storage, and network conditions."],
-      ["Can the SuperShare server see my files?", "The signaling server coordinates the connection; file contents are sent over the peer-to-peer WebRTC data channel, not uploaded to the signaling server."],
+      ["Is there a file size limit?", "SuperShare does not have a cloud upload quota because files are not uploaded to cloud storage. Practical limits depend on the browser, available device memory, storage, and network conditions."],
+      ["Can the SuperShare server see my files?", "The signaling server coordinates the connection. File contents are sent through the peer-to-peer WebRTC data channel rather than uploaded to the signaling server."],
       ["Why did my transfer stop when I locked my phone?", "Some mobile browsers pause background tabs or suspend network activity when the screen is locked. Keep SuperShare open and the device awake during a transfer."],
-      ["Can I send to more than one device?", "The current room flow is designed around connecting a sender and a receiver. Multi-device sending is not available yet."],
+      ["Can I send to more than one device?", "The current room flow is designed for one sender and one receiver at a time. Multi-device sending is not available in the current version."],
+      ["Can I use a QR code?", "Yes. Create a room on the sending device and scan its QR code on the receiving device, or enter the room code manually."],
+      ["Does SuperShare work offline?", "No. Both devices need an internet or local network connection so the browsers can establish a peer-to-peer connection."],
       ["Which devices are supported?", "SuperShare works in modern browsers that support WebRTC data channels. Keep your browser up to date for the best experience."]
     ]
   }
