@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: supershare-signaling
+    runtime: node
+    plan: free
+    rootDir: .
+    buildCommand: npm install
+    startCommand: npm run server
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 20
