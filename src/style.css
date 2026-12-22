@@ -65,7 +65,7 @@ h1 em{font-style:italic;color:var(--accent)}
 .history-title h3{font:500 20px 'Newsreader',serif;display:flex;align-items:center;gap:8px;margin:0}
 .history-row{display:flex;align-items:center;gap:9px;margin-top:13px;font-size:11px;color:var(--muted)}
 .history-row span{color:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.history-row small{font-size:10px}.empty{color:var(--muted);font-size:11px;margin-bottom:2px}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:38px 2px}
+.features{display:grid;grid-template-columns:1fr;gap:12px;margin:38px 2px}.features>div{padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:var(--shadow)}
 .features div{display:flex;flex-direction:column;gap:9px}.features svg{color:var(--accent);width:20px}
 .features b{font:500 18px 'Newsreader',serif}.features span{font-size:11px;color:var(--muted);line-height:1.8}
 footer{max-width:920px;margin:auto;padding:24px 22px 130px;border-top:1px solid var(--line);color:var(--muted);font-size:10px;line-height:1.8}
