@@ -11,6 +11,7 @@ function App(){
  const addHistory=item=>{const h=[item,...history].slice(0,12);setHistory(h);localStorage.setItem("ss-history",JSON.stringify(h));};
  const signal=m=>{if(ws.current?.readyState===1)ws.current.send(JSON.stringify(m));};
  const cleanup=()=>{try{dc.current?.close();pc.current?.close();ws.current?.close()}catch{}dc.current=null;pc.current=null;ws.current=null;setConnected(false);setBusy(false)};
+ useEffect(()=>{localStorage.setItem("ss-theme",dark?"dark":"light");},[dark]);
  useEffect(()=>()=>cleanup(),[]);
  const openSignal=()=>new Promise((resolve,reject)=>{const s=new WebSocket(SIGNAL);ws.current=s;const timer=setTimeout(()=>reject(Error("Signaling server did not respond. Check VITE_SIGNAL_URL.")),8000);s.onopen=()=>{clearTimeout(timer);resolve()};s.onerror=()=>{clearTimeout(timer);reject(Error("Cannot reach signaling server."))};s.onmessage=e=>onSignal(JSON.parse(e.data));s.onclose=()=>setConnected(false)});
  const setupPeer=()=>{const p=new RTCPeerConnection({iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"}]});pc.current=p;p.onicecandidate=e=>{if(e.candidate)signal({type:"ice",candidate:e.candidate})};p.onconnectionstatechange=()=>{if(p.connectionState==="connected"){setConnected(true);setStatus("Device connected")}if(["failed","disconnected","closed"].includes(p.connectionState)){setConnected(false);if(p.connectionState==="failed")setStatus("Connection failed — try again")}};return p};
