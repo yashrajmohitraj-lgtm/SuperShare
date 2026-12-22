@@ -103,3 +103,24 @@ footer i{font-style:normal;margin:0 7px}
  .info-item summary{font-size:16px;padding:19px 0}
  .info-item>p{font-size:12px;margin-right:24px}
 }
+
+
+/* Editorial homepage and information-page polish */
+.site-nav{justify-content:center;gap:30px;min-height:48px}
+.site-nav a{font-size:11px;letter-spacing:.2px}
+.info-main{max-width:760px;padding-top:56px}
+.info-hero{margin-bottom:48px}
+.info-hero h1{font-size:clamp(42px,6vw,60px);line-height:1.12}
+.info-hero>p{font-size:18px;line-height:1.85}
+.info-item summary{font-size:18px;padding:24px 0}
+.info-item>p{font-size:14px;line-height:1.9}
+.info-note{padding-top:8px}
+@media(max-width:560px){
+ .site-nav{justify-content:flex-start;padding:0 17px;gap:22px;min-height:45px}
+ .site-nav a{font-size:11px}
+ .info-main{padding:34px 18px 58px}
+ .info-hero{margin-bottom:34px}
+ .info-hero>p{font-size:16px;line-height:1.8}
+ .info-item summary{font-size:16px;padding:20px 0}
+ .info-item>p{font-size:13px;line-height:1.8}
+}
