@@ -1,77 +1,110 @@
-import React from "react";
-import { ShieldCheck, Zap, Smartphone, ArrowLeft, Lock, CircleHelp, Radio, FileCheck2 } from "lucide-react";
+import React, { useState } from "react";
+import { ArrowRight, Check, Copy, FileText, LockKeyhole, Radio, Smartphone, Zap } from "lucide-react";
 
-const content = {
-  "/about": {
-    eyebrow: "ABOUT SUPERSHARE",
-    title: "A simpler way to share.",
-    intro: "SuperShare helps you move files and useful snippets between devices without accounts, complicated setup, or uploading files to a cloud drive.",
-    blocks: [
-      ["Why SuperShare exists", "Moving a photo from your phone to a laptop or sending a document to another device should be simple. SuperShare brings the devices together in a browser and lets them exchange data directly whenever the network allows."],
-      ["How sharing works", "Choose files on the sending device and create a room. Share the room code or QR code with the receiving device. Once the devices connect, the receiver can receive the files through a peer-to-peer WebRTC data channel."],
-      ["A connection, not a cloud drive", "The signaling service helps the browsers discover and connect to each other. It coordinates the session; it is not designed to store your files."],
-      ["Made for everyday devices", "Use a modern browser on a phone, tablet, laptop, or desktop. No separate app installation or account is required."],
-      ["A few things to know", "Keep both devices online and leave SuperShare open while a transfer is running. Mobile browsers may pause background activity, and very large transfers depend on browser and device limits."]
-    ]
-  },
-  "/privacy": {
-    eyebrow: "PRIVACY POLICY",
-    title: "Your files are yours.",
-    intro: "This page explains what SuperShare handles when you create a room and share data. SuperShare is designed for direct device-to-device transfers, not cloud file storage.",
-    blocks: [
-      ["1. What we do not ask for", "You do not need to create an account or provide your name, phone number, or email address to use the sharing features."],
-      ["2. Files and shared text", "Files and text are sent through a peer-to-peer WebRTC data channel after the devices connect. The SuperShare signaling server is used to coordinate the connection and is not intended to receive or store the contents of your files."],
-      ["3. Signaling information", "To connect devices, the signaling service handles a temporary room code and WebRTC signaling messages such as offers, answers, and ICE candidates. These messages can contain network information, including IP-address-related connection details. The current signaling service keeps active room state in server memory and removes room state when participants disconnect; it does not implement a database for this information."],
-      ["4. Network services", "Your browser may contact public STUN services to discover a network path between devices. Those services can receive standard connection information, including your public IP address. Network conditions and browser behavior can affect how a connection is established."],
-      ["5. Information stored on your device", "SuperShare stores your selected theme and recent transfer history in your browser's localStorage. This information stays in that browser unless you clear the site's data. The current app keeps a short recent-transfer list on the device."],
-      ["6. Camera access", "If you choose to scan a room QR code, your browser may ask for camera permission. QR scanning is performed in the browser to read the room link. You can instead enter the room code manually."],
-      ["7. Hosting and third parties", "The website is hosted using third-party infrastructure. Hosting providers may process routine technical request data to deliver and protect the service. The site also loads its web fonts from Google Fonts, which may receive standard browser request information."],
-      ["8. Security and safe sharing", "WebRTC data channels use transport encryption provided by the browser. No online service can guarantee perfect security. Only connect with people you trust, check what you are receiving, and avoid sharing sensitive material on devices or networks you do not trust."],
-      ["9. Children", "SuperShare is a general-purpose sharing tool and is not designed specifically for children."],
-      ["10. Changes to this policy", "This policy may be updated when the service or its data practices change. The latest version will be published on this page."]
-    ]
-  },
-  "/contact": {
-    eyebrow: "CONTACT",
-    title: "We’re listening.",
-    intro: "This page is the place for SuperShare announcements about support and ways to get in touch. Contact information will be added here when it is ready.",
-    blocks: [
-      ["Questions and feedback", "Suggestions, questions, and reports about problems help improve SuperShare."],
-      ["Support details", "Official contact information will be published on this page later."]
-    ]
-  },
-  "/faq": {
-    eyebrow: "FAQ",
-    title: "Questions, answered.",
-    intro: "Helpful details about rooms, transfers, privacy, and supported devices.",
-    blocks: [
-      ["Do I need to create an account?", "No. You can create a room and connect another device without signing up."],
-      ["Is there a file size limit?", "SuperShare does not have a cloud upload quota because files are not uploaded to cloud storage. Practical limits depend on the browser, available device memory, storage, and network conditions."],
-      ["Can the SuperShare server see my files?", "The signaling server coordinates the connection. File contents are sent through the peer-to-peer WebRTC data channel rather than uploaded to the signaling server."],
-      ["Why did my transfer stop when I locked my phone?", "Some mobile browsers pause background tabs or suspend network activity when the screen is locked. Keep SuperShare open and the device awake during a transfer."],
-      ["Can I send to more than one device?", "The current room flow is designed for one sender and one receiver at a time. Multi-device sending is not available in the current version."],
-      ["Can I use a QR code?", "Yes. Create a room on the sending device and scan its QR code on the receiving device, or enter the room code manually."],
-      ["Does SuperShare work offline?", "No. Both devices need an internet or local network connection so the browsers can establish a peer-to-peer connection."],
-      ["Which devices are supported?", "SuperShare works in modern browsers that support WebRTC data channels. Keep your browser up to date for the best experience."]
-    ]
-  }
-};
+const faqs = [
+  ["Do I need to create an account?", "No. SuperShare does not have sign-up or user accounts. Create a room and share its six-character code with the other device."],
+  ["Is there a file size limit?", "There is no cloud-upload quota because files are not uploaded to cloud storage. Practical limits depend on browser memory, available device storage, device performance and the network. The current transfer uses 64 KiB chunks."],
+  ["Can the SuperShare server see my files?", "The signaling server relays room and WebRTC setup messages, not the file bytes. Once connected, file data travels over the browser's WebRTC data channel. The service does not provide a cloud file store."],
+  ["Why did my transfer stop when I locked my phone?", "Some mobile browsers suspend background tabs or network activity when the screen locks. Keep SuperShare open and, where possible, keep the device awake until the transfer finishes."],
+  ["Can I send to more than one device?", "Not in the current version. A room supports one sender and one receiver at a time."],
+  ["Who builds and maintains SuperShare?", "SuperShare is an independent project built and maintained by developer Mohit Raj."]
+];
 
-export function InfoPage({ path, onHome }) {
-  const page = content[path] || content["/about"];
-  return <main className="info-main">
-    <a className="back-home" href="/SuperShare/" onClick={onHome}><ArrowLeft size={16}/> Back to SuperShare</a>
-    <section className="info-hero">
-      <div className="eyebrow">{page.eyebrow}</div>
-      <h1>{page.title}</h1>
-      <p>{page.intro}</p>
-    </section>
-    <section className={path === "/faq" ? "info-list faq-list" : "info-list"}>
-      {page.blocks.map(([heading, body]) => <details className="info-item" key={heading}>
-        <summary>{heading}<span>+</span></summary>
-        <p>{body}</p>
-      </details>)}
-    </section>
-    <div className="info-note"><ShieldCheck size={18}/> SuperShare · Fast · Secure · Instant</div>
+function FaqList() {
+  return <div className="editorial-faq">{faqs.map(([q, a]) => <details key={q}><summary>{q}<span>+</span></summary><p>{a}</p></details>)}</div>;
+}
+
+function Feature({ icon: Icon, title, children }) {
+  return <article className="editorial-feature"><span className="feature-icon"><Icon size={19}/></span><h3>{title}</h3><p>{children}</p></article>;
+}
+
+function Steps({ items }) {
+  return <div className="editorial-steps">{items.map(([title, body], i) => <article className="editorial-step" key={title}><span className="step-number">{String(i + 1).padStart(2, "0")}</span><div><h3>{title}</h3><p>{body}</p></div></article>)}</div>;
+}
+
+function AboutPage() {
+  return <main className="editorial-page">
+    <div className="eyebrow">ABOUT</div>
+    <h1>A quieter way to move files between your own devices.</h1>
+    <p className="page-lede">SuperShare brings two browsers together so you can move files and short pieces of text directly between devices. No account to create, no cloud upload to wait for, and no extra app to install.</p>
+    <section className="editorial-section"><div className="eyebrow">WHY IT EXISTS</div><h2>Sharing should feel simple.</h2><p>Email attachments are shaped by attachment limits and inboxes. Chat apps can recompress photos or make you hunt through old conversations. Cloud drives add an upload, a wait, and another copy to manage.</p><p>SuperShare takes a more direct route. A small signaling service introduces the two browsers and helps them exchange connection details. After a peer connection is established, file data moves through a WebRTC data channel between the devices rather than being uploaded to a SuperShare file-storage service.</p></section>
+    <section className="editorial-section"><div className="eyebrow">HOW A TRANSFER WORKS</div><h2>From one screen to another.</h2><Steps items={[
+      ["Pick files", "Choose one or more files on the sending device. The browser reads each file locally and sends it in small chunks after the connection is ready."],
+      ["Create a room", "SuperShare asks the signaling service for a temporary six-character room code. Share that code or the generated QR image with the receiving device."],
+      ["Pair the devices", "The receiving browser joins the room. The signaling service passes the WebRTC offer, answer and ICE connection messages between the two browsers."],
+      ["Connect directly", "When the network allows it, the browsers establish a peer connection and open a WebRTC data channel. No file upload to the signaling server is part of this flow."],
+      ["Transfer", "File chunks and SuperClipboard text travel over that data channel. Keep both devices online and the page open until the transfer completes."]
+    ]}/></section>
+    <section className="editorial-section"><div className="eyebrow">THE PRINCIPLES</div><h2>Useful by design.</h2><div className="feature-stack">
+      <Feature icon={LockKeyhole} title="Private by design">Files are sent over a peer-to-peer WebRTC data channel after the browsers connect. The signaling service handles connection setup, not cloud file storage.</Feature>
+      <Feature icon={Zap} title="Direct and quick">Your devices exchange file data directly when the network permits a peer connection. Actual speed depends on both devices and their network paths.</Feature>
+      <Feature icon={Smartphone} title="Works in the browser">Use a modern browser with WebRTC data-channel support on a phone, tablet, laptop or desktop.</Feature>
+      <Feature icon={Radio} title="SuperClipboard">Send a text snippet, link or code to the connected device. SuperShare only sends text you enter; it does not read your clipboard automatically.</Feature>
+    </div></section>
+    <section className="editorial-section"><div className="eyebrow">WHAT TO EXPECT</div><h2>A few practical details.</h2><ul className="editorial-list"><li>Both devices need to stay online with SuperShare open. Locking a phone may pause browser activity and interrupt a transfer.</li><li>Large files depend on browser memory, device performance and free storage on the receiving device.</li><li>Strict office, school or mobile networks can block direct connections. The current WebRTC configuration uses public STUN servers and does not configure a TURN relay.</li><li>Rooms are held in the signaling server's memory while participants are connected. The current server does not implement a timed inactivity-expiry policy.</li><li>The current room flow supports one sender and one receiver. Password-protected rooms, multi-device limits and recipient approval are not implemented.</li></ul></section>
+    <section className="editorial-section"><div className="eyebrow">RESPONSIBLE USE</div><h2>Share thoughtfully.</h2><p>Only share files you own or have permission to share. Do not use SuperShare to distribute malware or illegal content, and accept files only from people you trust. Always check a file before opening it.</p></section>
+    <section className="editorial-section"><div className="eyebrow">FAQ</div><h2>Questions, answered.</h2><FaqList/></section>
+    <section className="editorial-cta"><h2>Ready when you are.</h2><p>Bring your devices together and share directly.</p><a className="primary-link" href="/SuperShare/">Start sharing <ArrowRight size={16}/></a></section>
   </main>;
+}
+
+function PrivacyPage() {
+  return <main className="editorial-page">
+    <div className="eyebrow">PRIVACY POLICY</div>
+    <h1>Your files are yours. Here is exactly what we do and don't handle.</h1>
+    <p className="page-lede">This policy describes the current SuperShare web app and its signaling service. It is written to reflect the code that is deployed today, not features that may be added later.</p>
+    <p className="policy-date">Last updated: December 22, 2026</p>
+    <div className="privacy-summary"><strong>In short</strong><p>File bytes and SuperClipboard messages travel between connected browsers over a WebRTC data channel. The signaling service passes room and connection-setup messages and keeps active room state in server memory. Your theme and recent transfer list are stored in this browser's localStorage. SuperShare does not provide user accounts or cloud file storage.</p></div>
+    <section className="policy-section"><h2>01. Who we are</h2><p>SuperShare is a free peer-to-peer file-sharing web app developed and maintained by independent developer Mohit Raj. Direct contact details are not available yet; see the <a href="/SuperShare/contact">Contact page</a> for the current status.</p></section>
+    <section className="policy-section"><h2>02. What we do not collect</h2><p>The current app does not ask you to create an account or submit a name, phone number or email address. It does not upload file contents to a SuperShare cloud-storage service. It does not implement an analytics or advertising SDK, and it does not create a server-side user profile.</p><p>This does not mean that hosting, network or font providers receive no technical request data. See the sections below.</p></section>
+    <section className="policy-section"><h2>03. Information that passes through our server</h2><p>The signaling service is a WebSocket server hosted as the SuperShare signaling service on Render. It handles the following information to introduce the two devices:</p><div className="table-scroll"><table><thead><tr><th>Information</th><th>Why</th></tr></thead><tbody><tr><td>Six-character room code</td><td>Identifies the in-memory room that a receiver is trying to join.</td></tr><tr><td>Room participant connection state</td><td>Lets the server know which sender and receiver sockets belong to a room.</td></tr><tr><td>WebRTC offer and answer</td><td>Passes session descriptions between the two browsers so they can negotiate a peer connection.</td></tr><tr><td>ICE candidates</td><td>Passes network connection candidates between the browsers.</td></tr><tr><td>WebSocket connection metadata</td><td>Required to establish and maintain a connection to the hosted signaling service; hosting infrastructure may process routine request and network metadata.</td></tr></tbody></table></div><p>The current server keeps room state in memory and removes it when the sender disconnects or the room is otherwise cleared by the connection flow. It does not implement a database, timed room expiry or inactivity cleanup. The server code does not relay file chunks or SuperClipboard message contents.</p></section>
+    <section className="policy-section"><h2>04. Connection helpers</h2><p>The current WebRTC configuration uses Google's public STUN endpoints (stun.l.google.com and stun1.l.google.com) to help browsers discover a possible direct network path. STUN providers may receive standard connection information such as your public IP address. No TURN relay is configured in the current code. Some networks may therefore prevent a direct connection from being established.</p></section>
+    <section className="policy-section"><h2>05. Information stored in your browser</h2><div className="table-scroll"><table><thead><tr><th>Item</th><th>Storage</th><th>Purpose</th></tr></thead><tbody><tr><td>Theme preference</td><td>localStorage key ss-theme</td><td>Remembers the light or dark theme.</td></tr><tr><td>Recent transfers</td><td>localStorage key ss-history</td><td>Keeps a short list of recent sent and received file names, direction and local date/time.</td></tr><tr><td>Room and connection state</td><td>In-memory page state</td><td>Tracks the active room and WebRTC connection while the page is open. The current app does not persist room state in sessionStorage.</td></tr></tbody></table></div><p>Clearing this site's browser data removes the localStorage items. Closing or refreshing the page clears the in-memory room and connection state.</p></section>
+    <section className="policy-section"><h2>06. Camera access</h2><p>The current app generates a QR code for a room invitation, but it does not implement an in-app camera scanner and does not request camera access. You can join by entering the room code or opening the invitation link.</p></section>
+    <section className="policy-section"><h2>07. Third-party content</h2><p>The site loads the Newsreader and JetBrains Mono typefaces and Material Symbols from Google Fonts. When your browser requests these resources, Google may receive standard request metadata such as your IP address, browser details and the requested font URL. The website and signaling service are hosted on third-party infrastructure; those providers may process technical data needed to deliver and secure the service.</p></section>
+    <section className="policy-section"><h2>08. Security</h2><p>The deployed website uses HTTPS and the signaling endpoint uses secure WebSockets (WSS). WebRTC data channels use browser-provided DTLS transport encryption. SuperShare does not add a separate application-level file-encryption layer. Room codes are short random identifiers, not passwords. The current app has no room-password feature. Only connect with people you trust and inspect received files before opening them.</p></section>
+    <section className="policy-section"><h2>09. Children</h2><p>SuperShare is a general-purpose file-sharing tool and is not directed specifically at children under 13. It does not offer child accounts or age-based features.</p></section>
+    <section className="policy-section"><h2>10. Your choices and rights</h2><p>There are no SuperShare server profiles to access or edit. You can clear the theme and recent-transfer data by clearing this site's browser storage. You can choose not to create or join a room. If you need to make a privacy inquiry, use the Contact page once direct contact channels are published.</p></section>
+    <section className="policy-section"><h2>11. Changes to this policy</h2><p>If the app's data practices change — including the addition of contact channels, analytics or advertising — this policy will be updated and its “Last updated” date will change before or when those changes take effect.</p></section>
+    <section className="policy-section"><h2>12. Contact</h2><p>For contact-channel updates, visit the <a href="/SuperShare/contact">SuperShare Contact page</a>. No support email or developer website is published at this time.</p></section>
+  </main>;
+}
+
+function ContactPage() {
+  const [name, setName] = useState("");
+  const [topic, setTopic] = useState("Bug report");
+  const [message, setMessage] = useState("");
+  const [copied, setCopied] = useState(false);
+  async function copyReport() {
+    const report = ["SuperShare feedback", "Name: " + (name.trim() || "Not provided"), "Topic: " + topic, "", "Message:", message.trim() || "No details provided"].join("\n");
+    try {
+      await navigator.clipboard.writeText(report);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 3500);
+    } catch {
+      setCopied(false);
+      window.prompt("Copy your SuperShare report:", report);
+    }
+  }
+  return <main className="editorial-page">
+    <div className="eyebrow">CONTACT</div><h1>Say hello, report a bug or suggest an idea.</h1>
+    <p className="page-lede">SuperShare is built and maintained by Mohit Raj. Direct contact links will be added here soon.</p>
+    <div className="contact-cards"><article><div className="eyebrow">DIRECT CONTACT</div><h2>Coming soon</h2><p>A support email and developer website will be published here when they are ready. We won't show placeholder addresses or broken contact links.</p><!-- Add the official support email and developer website here when available. --></article><article><div className="eyebrow">RESPONSE TIME</div><h2>A few days</h2><p>Usually within a few days once direct contact opens. Bug reports with clear steps to reproduce get answered fastest.</p></article></div>
+    <section className="editorial-section report-card"><div className="eyebrow">FEEDBACK</div><h2>Prepare a bug report</h2><p>Write your message here, then copy the formatted report so you can keep it or share it when a direct contact channel becomes available.</p>
+      <label>Your name <span>(optional)</span><input value={name} onChange={e=>setName(e.target.value)} placeholder="Your name"/></label>
+      <label>Topic<select value={topic} onChange={e=>setTopic(e.target.value)}><option>Question</option><option>Bug report</option><option>Feature idea</option></select></label>
+      <label>Message<textarea value={message} onChange={e=>setMessage(e.target.value)} rows={6} placeholder="What happened? What did you expect to happen?"/></label>
+      <button className="primary-link report-copy" onClick={copyReport}>{copied ? <Check size={16}/> : <Copy size={16}/>} {copied ? "Report copied" : "Copy report details"}</button>
+      <p className="copy-feedback" role="status">{copied ? "Your report details are copied to the clipboard." : "Nothing is sent to a server when you prepare or copy this report."}</p>
+      {/* Add a mailto action here only after an official support email is available. */}
+    </section>
+    <section className="editorial-section"><div className="eyebrow">HELPFUL DETAILS</div><h2>Make bug reports easier to investigate.</h2><ul className="editorial-list"><li>Your device model and browser name/version.</li><li>Whether both devices were on the same Wi-Fi network.</li><li>What you expected, what actually happened, and any error message shown.</li><li>Please do not send private files, passwords or active room codes.</li><li>Read the <a href="/SuperShare/privacy">Privacy Policy</a> before sharing diagnostic details.</li></ul></section>
+  </main>;
+}
+
+export function InfoPage({ path }) {
+  if (path === "/about") return <AboutPage/>;
+  if (path === "/privacy") return <PrivacyPage/>;
+  if (path === "/contact") return <ContactPage/>;
+  return <main className="editorial-page"><div className="eyebrow">FAQ</div><h1>Questions, answered.</h1><p className="page-lede">Straight answers about how SuperShare works today.</p><FaqList/></main>;
 }
