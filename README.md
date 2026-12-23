@@ -1,6 +1,6 @@
 # SuperShare
 
-**Share Anything. Instantly. ⚡**
+**Your files. Your devices. Directly.**
 
 Share files and text directly between devices using WebRTC. The browser-to-browser data channel carries the actual transfer; the signaling service only helps devices establish the connection.
 
@@ -14,37 +14,29 @@ Share files and text directly between devices using WebRTC. The browser-to-brows
 
 ## Deploy
 
-### 1. Deploy the signaling service on Render
+The repository includes a Render Blueprint (`render.yaml`) and a GitHub Actions workflow for GitHub Pages.
 
-This repository includes a `render.yaml` Blueprint.
-
-1. Sign in to Render and choose **New → Blueprint**.
-2. Connect the `yashrajmohitraj-lgtm/SuperShare` GitHub repository.
-3. Render reads `render.yaml` and creates the `supershare-signaling` Node web service.
-4. After it is live, copy its public URL and change the scheme from `https://` to `wss://` (example: `wss://supershare-signaling.onrender.com`).
-
-### 2. Connect GitHub Pages to the signaling service
-
-1. Open the repository's **Settings → Secrets and variables → Actions → Variables**.
-2. Create a repository variable named `VITE_SIGNAL_URL`.
-3. Set its value to the Render WebSocket URL beginning with `wss://`.
-4. Open **Actions → Deploy SuperShare to GitHub Pages** and run the workflow again, or push a new commit.
-
-The workflow reads `VITE_SIGNAL_URL` at build time. Do not put the URL in a secret; it is a public endpoint, not a credential.
+1. Deploy the signaling service on Render using the Blueprint.
+2. Add the public WebSocket URL (for example `wss://supershare-signaling.onrender.com`) as the repository Actions variable `VITE_SIGNAL_URL`.
+3. Push to `main` or manually run **Deploy SuperShare to GitHub Pages**.
 
 ## Features
 
-- QR room invite and six-character room code
-- WebRTC peer-to-peer file transfer
-- Drag/drop and multi-file selection
-- Manual text/link sharing
-- Transfer progress, speed and local history
-- Responsive light/dark theme with saved preference
+- QR room invitation, six-character room code and camera QR scanning
+- WebRTC peer-to-peer file transfer with progress and speed
+- Drag/drop, multi-file selection and folder selection
+- Manual text, link and code sharing
+- Up to 50 recent transfers with search and sent/received counts
+- Adjustable 32 / 64 / 128 KB transfer chunks
+- Saved light/dark appearance and mobile-first layout
+- Signaling health endpoint and automatic expiry of inactive rooms after 15 minutes
 
-## Important notes
+## Important limitations
 
-- The signaling service must be online for devices to create or join rooms.
+- A room supports one sender and one receiver.
+- Password-protected rooms and incoming-file approval are not implemented yet.
+- Pause/resume and automatic recovery after a dropped connection are not implemented.
 - STUN is configured; some networks need a TURN relay for reliable connectivity.
-- Keep both devices' pages open during transfer. Mobile browsers may suspend background tabs.
+- Keep both devices' pages open and foregrounded during transfer; mobile browsers may suspend background tabs.
 - Clipboard sharing is manual and permission-dependent.
-- Pause/resume is not implemented yet.
+- File data is sent peer-to-peer. Signaling messages and temporary room membership are handled by the Render service.
