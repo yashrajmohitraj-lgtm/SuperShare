@@ -3,9 +3,9 @@ import { ArrowRight, Check, Copy, FileText, LockKeyhole, Radio, Smartphone, Zap 
 
 const faqs = [
   ["Do I need to create an account?", "No. SuperShare does not have sign-up or user accounts. Create a room and share its six-character code with the other device."],
-  ["Is there a file size limit?", "There is no cloud-upload quota because files are not uploaded to cloud storage. Practical limits depend on browser memory, available device storage, device performance and the network. The current transfer uses 64 KiB chunks."],
-  ["Can the SuperShare server see my files?", "The signaling server relays room and WebRTC setup messages, not the file bytes. Once connected, file data travels over the browser's WebRTC data channel. The service does not provide a cloud file store."],
-  ["Why did my transfer stop when I locked my phone?", "Some mobile browsers suspend background tabs or network activity when the screen locks. Keep SuperShare open and, where possible, keep the device awake until the transfer finishes."],
+  ["Is there a file size limit?", "There is no cloud-upload quota because files are not uploaded to cloud storage. Practical limits depend on browser memory, available device storage, device performance and the network. Transfer chunks can be configured to 32, 64 or 128 KiB in Settings. The receiver must approve each incoming file before its data is sent."],
+  ["Can the SuperShare server see my files?", "The signaling server relays room and WebRTC setup messages, not the file bytes. The receiving device must approve each file request before the sender transmits its contents. Once connected, file data travels over the browser's WebRTC data channel. The service does not provide a cloud file store."],
+  ["Why did my transfer stop when I locked my phone?", "Some mobile browsers suspend background tabs or network activity when the screen locks. The receiver is asked to approve each file before transfer begins. Keep SuperShare open and, where possible, keep the device awake until the transfer finishes."],
   ["Can I send to more than one device?", "Not in the current version. A room supports one sender and one receiver at a time."],
   ["Who builds and maintains SuperShare?", "SuperShare is an independent project built and maintained by developer Mohit Raj."]
 ];
