@@ -226,3 +226,9 @@ button,.primary,.secondary-action,input,textarea,select{font-size:14.5px}
 @keyframes hero-shimmer{to{background-position:-200% 0}}
 @media(max-width:600px){.transfer-card{padding:18px 16px;margin-top:26px}.transfer-file-pill{font-size:10px}.transfer-device b{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.transfer-dash i,.hero-progress i{animation:none!important}.transfer-dash i{top:20px}.hero-progress i{width:65%}}
+
+.app.light header .head-actions .icon-btn:first-child svg{transform:rotate(180deg) scale(1.04)}
+.app:not(.light) header .head-actions .icon-btn:first-child svg{transform:rotate(0deg) scale(1)}
+.eyebrow,.tag,.status,.history-stats span,.history-row small,.settings-row span,.receive-note,.preview-file small,.preview-device,.preview-direct{font-size:12px}
+.incoming-approval span{font-size:12px}
+@media(prefers-reduced-motion:reduce){::view-transition-new(root){animation:none!important}}
