@@ -192,3 +192,37 @@ section[id],.panel[id]{scroll-margin-top:96px}
 .incoming-approval span{font-size:11px;color:var(--muted)}
 .approval-actions{display:flex;gap:8px;flex-shrink:0}
 @media(max-width:600px){.incoming-approval{margin:12px;padding:15px;align-items:stretch;flex-direction:column}.approval-actions{width:100%}.approval-actions button{flex:1}}
+
+:root{--font-serif:"Newsreader",Georgia,serif;--font-sans:"Plus Jakarta Sans",system-ui,sans-serif;--font-mono:"JetBrains Mono",monospace}
+html,body,.app,button,input,textarea,select{font-family:var(--font-sans)}
+body,.app{font-size:16px;line-height:1.65;transition:background-color .8s ease,color .8s ease,border-color .8s ease}
+h1,h2,h3,.brand,.panel-title h2,.features b{font-family:var(--font-serif)}
+.brand{gap:10px}.brand-logo{width:34px;height:34px;object-fit:contain;border-radius:9px;flex-shrink:0}
+.eyebrow,.tag,.code,.status,.status small,.history-row small{font-family:var(--font-mono);font-size:12px}
+p,.hero p,.panel-title p,.features span,.footer-links a{font-size:15.5px;line-height:1.65}
+button,.primary,.secondary-action,input,textarea,select{font-size:14.5px}
+::view-transition-group(root){animation-duration:1000ms}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:2;animation:super-reveal 1000ms cubic-bezier(.22,1,.36,1) both}
+::view-transition-old(root){z-index:1}
+@keyframes super-reveal{from{clip-path:circle(0px at var(--reveal-x,50vw) var(--reveal-y,50vh))}to{clip-path:circle(var(--reveal-radius,150vmax) at var(--reveal-x,50vw) var(--reveal-y,50vh))}}
+.icon-btn svg{transform-origin:50% 50%;transition:transform 600ms cubic-bezier(.22,1,.36,1)}
+.icon-btn:active svg{transform:rotate(180deg) scale(.82)}
+.transfer-card{width:min(560px,100%);margin:34px auto 0;padding:22px 25px;text-align:left;border:1px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:var(--shadow);display:grid;gap:0}
+.transfer-device{display:flex;align-items:center;gap:13px;min-width:0}
+.device-icon{width:44px;height:44px;display:grid;place-items:center;flex:0 0 44px;border-radius:13px;background:var(--soft);color:var(--accent-dark)}
+.device-icon svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.transfer-device>div{display:grid;gap:5px;min-width:0}.transfer-device b{font:600 16px var(--font-sans);color:var(--ink)}
+.transfer-file-pill{display:inline-block;width:max-content;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:6px 10px;border-radius:8px;background:var(--input);color:var(--muted);font:500 11px var(--font-mono)}
+.transfer-middle{height:58px;display:flex;align-items:center;gap:14px;padding-left:20px}
+.transfer-dash{position:relative;height:48px;width:2px;border-left:2px dashed var(--accent);opacity:.65}
+.transfer-dash i{position:absolute;left:-5px;top:0;width:9px;height:9px;border-radius:50%;background:#11d5c3;box-shadow:0 0 13px #11d5c3;animation:transfer-travel 2.2s ease-in-out infinite}
+@keyframes transfer-travel{0%{transform:translateY(0);opacity:.2}15%{opacity:1}85%{opacity:1}100%{transform:translateY(42px);opacity:.15}}
+.transfer-secure{padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--accent-dark);font:500 10px var(--font-mono)}
+.laptop-status>span{font:500 11px var(--font-mono);color:var(--muted)}
+.hero-progress{height:5px;width:min(290px,60vw);overflow:hidden;border-radius:9px;background:var(--line);margin-top:4px}
+.hero-progress i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#0ebcae,#49e4d3,#0ebcae);background-size:200% 100%;animation:hero-fill 3.2s ease-in-out infinite,hero-shimmer 1.5s linear infinite}
+@keyframes hero-fill{0%{width:8%;opacity:.65}80%{width:100%;opacity:1}100%{width:8%;opacity:.65}}
+@keyframes hero-shimmer{to{background-position:-200% 0}}
+@media(max-width:600px){.transfer-card{padding:18px 16px;margin-top:26px}.transfer-file-pill{font-size:10px}.transfer-device b{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.transfer-dash i,.hero-progress i{animation:none!important}.transfer-dash i{top:20px}.hero-progress i{width:65%}}
